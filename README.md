@@ -1,6 +1,6 @@
-# Double Numérique
+# Vysion
 
-Double Numérique is a privacy-first local LLM assistant with source-grounded, versioned personal memory.
+Vysion is a privacy-first local LLM assistant with source-grounded, versioned personal memory.
 
 [Quick start](#quick-start) · [Fictional demo](docs/demo.md) · [Architecture](docs/architecture.md) · [Privacy](docs/privacy.md) · [Tests](#tests) · [Français](README.fr.md)
 
