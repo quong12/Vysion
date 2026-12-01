@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Double Numérique</title>
+  <link rel="stylesheet" href="/static/chat.css">
+  <script type="module" src="/static/chat.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Historique des conversations">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Double Numérique</div>
+      <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">+</span> Nouvelle conversation</button>
+      <button id="open-memory" class="open-memory" type="button">Mémoire personnelle</button>
+      <h2>Historique</h2>
+      <nav id="history" aria-label="Conversations précédentes"></nav>
+    </aside>
+    <main class="chat">
+      <header class="toolbar">
+        <h1 id="title">Conversation</h1>
+        <div class="model-controls">
+          <label for="model">Modèle Ollama</label>
+          <select id="model" disabled><option value="">Chargement…</option></select>
+          <button id="refresh-models" type="button">Actualiser</button>
+        </div>
+      </header>
+      <div class="thread" id="thread" tabindex="0" aria-label="Messages de la conversation">
+        <div id="messages" class="messages"></div>
+      </div>
+      <div class="compose-area">
+        <p class="notice" id="model-status" role="status"></p>
+        <p class="notice" id="chat-status" role="status"></p>
+        <div class="memory-mode">
+          <p class="notice" id="memory-mode" role="status"></p>
+          <button id="reset-memory-scope" type="button" hidden>Quitter le mode fiction</button>
+        </div>
+        <form id="compose" class="composer">
+          <label class="visually-hidden" for="message">Votre message</label>
+          <textarea id="message" placeholder="Écrivez votre message…" aria-describedby="message-shortcuts" rows="2" maxlength="6000" required></textarea>
+          <span class="visually-hidden" id="message-shortcuts">Entrée pour envoyer. Maj + Entrée pour insérer une nouvelle ligne.</span>
+          <button id="send" type="submit" disabled>Envoyer</button>
+        </form>
+        <p class="storage-note">Les conversations sont enregistrées sur cet ordinateur.</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="memory-dialog" aria-labelledby="memory-title">
+    <header>
+      <h2 id="memory-title">Mémoire personnelle</h2>
+      <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+    </header>
+    <p>Les souvenirs confirmés peuvent servir aux nouvelles réponses. Un retrait conserve le message source dans l’historique.</p>
+    <section id="proposal-panel" aria-labelledby="proposal-title" hidden>
+      <h3 id="proposal-title">Propositions de mémoire</h3>
+      <p>Le bouton analyse le plus ancien message en attente pour le modèle sélectionné. Confirme chaque proposition que tu veux enregistrer.</p>
+      <p id="proposal-queue"></p>
+      <button id="process-proposal" type="button" hidden>Analyser le prochain message</button>
+      <p id="proposal-status" class="notice" role="status"></p>
+      <ul id="proposal-failures" hidden></ul>
+      <ul id="proposal-list"></ul>
+      <button id="more-proposals" type="button" hidden>Afficher plus de fiches</button>
+    </section>
+    <label><input id="show-withdrawn" type="checkbox"> Afficher les souvenirs retirés</label>
+    <button id="retract-tests" type="button" disabled>Retirer les tests sélectionnés</button>
+    <p id="memory-status" class="notice" role="status"></p>
+    <ul id="memory-list"></ul>
+    <section id="memory-confirm" aria-labelledby="memory-confirm-title" hidden>
+      <h3 id="memory-confirm-title">Confirmer le retrait</h3>
+      <p id="memory-target"></p>
+      <button id="cancel-retract" type="button">Annuler</button>
+      <button id="confirm-retract" type="button">Retirer de la mémoire active</button>
+    </section>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-target delete-description">
+    <h2 id="delete-title">Supprimer la conversation ?</h2>
+    <p id="delete-target"></p>
+    <p id="delete-description">Ses messages et les souvenirs qui en proviennent seront supprimés définitivement.</p>
+    <form id="delete-confirm" method="dialog">
+      <button type="submit" autofocus>Annuler</button>
+      <button id="confirm-delete" type="submit">Supprimer</button>
+    </form>
+  </dialog>
+</body>
+</html>
