@@ -64,4 +64,4 @@ Next steps are to measure extraction precision, recall and false attribution on 
 
 The chat and its inference process bind to loopback. SQLite stores messages and memory records in plaintext. Keep demo databases, backups, logs and captures outside the repository. See the [storage and deletion details](docs/privacy.md).
 
-Project source licensing is pending the author’s decision. Ollama and the models are obtained separately under their own terms.
+The project source code is licensed under the [MIT License](LICENSE). Ollama and the models are obtained separately under their own terms.
