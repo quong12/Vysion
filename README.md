@@ -2,13 +2,15 @@
 
 Vysion is a privacy-first local LLM assistant with source-grounded, versioned personal memory.
 
+**[Watch the 24-second demo](https://drive.google.com/file/d/1-KGS1_VLtxNrVxAgMLKksRTd1mb1bMGF/view)**
+
 [Quick start](#quick-start) · [Fictional demo](docs/demo.md) · [Architecture](docs/architecture.md) · [Privacy](docs/privacy.md) · [Tests](#tests) · [Français](README.fr.md)
 
 ## What it does
 
 Chat with an Ollama model in a local browser UI. In the opt-in memory workflow, you choose when to analyze a message, review the exact quote behind each proposed memory, and decide what the assistant can recall across conversations and restarts. Confirmed memories live in SQLite and link back to the original message. The interface and example conversations are in French.
 
-**Demo preview.** A GIF has yet to be recorded. The [fictional demo](docs/demo.md) walks through the actual interface, from an example move to Lyon through confirmation, recall and retraction.
+The [written walkthrough](docs/demo.md) walks through the actual interface, from an example move to Lyon through confirmation, recall and retraction.
 
 ## Why this is more than an LLM wrapper
 
